@@ -11,48 +11,47 @@
 	"reduce_motion": "on",
 	"gutter": {
 		"line_numbers": true,
-		"min_line_number_digits": 4,
+		"min_line_number_digits": 4
 	},
 	"relative_line_numbers": "disabled",
 	"git": {
 		"inline_blame": {
-			"enabled": false,
-		},
+			"enabled": false
+		}
 	},
 	"centered_layout": {
 		"left_padding": 0.25,
-		"right_padding": 0.0,
+		"right_padding": 0.0
 	},
 	"icon_theme": "File Icons",
 	"buffer_font_weight": 500.0,
 	"terminal": {
 		"env": {
-			"MSYS": "\"disable_pcon\"",
+			"MSYS": "\"disable_pcon\""
 		},
 		"line_height": {
-			"custom": 1.2,
+			"custom": 1.2
 		},
-		"copy_on_select": true,
+		"copy_on_select": true
 	},
 	"preview_tabs": {
 		"enabled": false,
-		"enable_preview_from_file_finder": false,
+		"enable_preview_from_file_finder": false
 	},
 	"status_bar": {
-		"experimental.show": false,
+		"experimental.show": false
 	},
 	"minimap": {
 		"current_line_highlight": "all",
-  "thumb_border": "none",
+		"thumb_border": "none",
 		"show": "never",
 		"thumb": "hover",
-		"max_width_columns": 115,
+		"max_width_columns": 115
 	},
 	"cursor_shape": "block",
 	"autosave": "on_window_change",
-	"buffer_font_family": "JetBrains Mono",
 	"file_types": {
-		"css": ["*.micro"],
+		"css": ["*.micro"]
 	},
 	"format_on_save": "on",
 	"preferred_line_length": 110,
@@ -60,14 +59,14 @@
 	"tab_size": 2,
 	"base_keymap": "VSCode",
 	"session": {
-		"trust_all_worktrees": true,
+		"trust_all_worktrees": true
 	},
 	"vim_mode": true,
 	"ui_font_size": 16,
 	"buffer_font_size": 15,
 	"theme": {
-		"mode": "system",
-		"light": "One Light",
-		"dark": "Catppuccin Frappé",
-	},
+		"mode": "light",
+		"light": "Gruvbox Light",
+		"dark": "One Dark"
+	}
 }
