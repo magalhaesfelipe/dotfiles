@@ -4,6 +4,7 @@ font-family = Hack
 window-decoration = false
 gtk-titlebar = false
 gtk-tabs-location = top
+gtk-horizontal-tab-scroll = false
 adw-toolbar-style = flat
 gtk-custom-css = tabs.css
 window-padding-balance = false
