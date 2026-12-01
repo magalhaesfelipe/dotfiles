@@ -4,9 +4,9 @@ return {
   dependencies = {
     { "Kaiser-Yang/blink-cmp-dictionary", dependencies = { "nvim-lua/plenary.nvim" } },
   },
-  opts = {
+  opts = function(_, opts)
     -- Disable completion on non-code / notes files (.txt, .log, .raw, .todo)
-    enabled = function()
+    opts.enabled = function()
       if vim.bo.buftype == "prompt" or vim.b.completion == false then
         return false
       end
@@ -24,46 +24,53 @@ return {
       end
 
       return true
-    end,
-    keymap = {
+    end
+
+    opts.keymap = vim.tbl_deep_extend("force", opts.keymap or {}, {
       preset = "default",
       ["<CR>"] = { "select_and_accept", "fallback" },
       ["<Tab>"] = { "snippet_forward", "fallback" },
       ["<S-Tab>"] = { "snippet_backward", "fallback" },
       ["<C-y>"] = { "select_and_accept" },
-    },
-    completion = {
-      trigger = {
-        -- Keep default blocked trigger characters (e.g. spaces/newlines)
-        -- to prevent unnecessary completion requests while typing
+    })
+
+    opts.sources = opts.sources or {}
+    -- Replace LazyVim's default list (using opts as a function prevents opts_extend from re-adding "buffer")
+    opts.sources.default = { "lsp", "path", "snippets" }
+    opts.sources.per_filetype = vim.tbl_deep_extend("force", opts.sources.per_filetype or {}, {
+      text = {},
+      plaintext = {},
+      log = {},
+      raw = {},
+      todo = {},
+      kitty = { "dictionary", "kitty_values" },
+    })
+    opts.sources.providers = vim.tbl_deep_extend("force", opts.sources.providers or {}, {
+      lsp = {
+        fallbacks = {},
+        -- Filter out plain-text word suggestions (`abc` / CompletionItemKind.Text) from LSPs like vtsls
+        transform_items = function(_, items)
+          return vim.tbl_filter(function(item)
+            return item.kind ~= require("blink.cmp.types").CompletionItemKind.Text
+          end, items)
+        end,
       },
-    },
-    sources = {
-      per_filetype = {
-        text = {},
-        plaintext = {},
-        log = {},
-        raw = {},
-        todo = {},
-      },
-      -- "buffer" removed so random words previously typed are never suggested
-      default = { "lsp", "path", "snippets", "dictionary", "kitty_values" },
-      providers = {
-        kitty_values = { name = "Kitty", module = "kitty.kitty_values", score_offset = 10 },
-        dictionary = {
-          module = "blink-cmp-dictionary",
-          name = "Dict",
-          min_keyword_length = 2,
-          opts = {
-            dictionary_files = function()
-              if vim.bo.filetype == "kitty" then
-                return { vim.fn.expand("~/.config/nvim/dict/kitty.txt") }
-              end
-              return {}
-            end,
-          },
+      path = { fallbacks = {} },
+      buffer = { enabled = false },
+      kitty_values = { name = "Kitty", module = "kitty.kitty_values", score_offset = 10 },
+      dictionary = {
+        module = "blink-cmp-dictionary",
+        name = "Dict",
+        min_keyword_length = 2,
+        opts = {
+          dictionary_files = function()
+            if vim.bo.filetype == "kitty" then
+              return { vim.fn.expand("~/.config/nvim/dict/kitty.txt") }
+            end
+            return {}
+          end,
         },
       },
-    },
-  },
+    })
+  end,
 }
