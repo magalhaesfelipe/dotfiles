@@ -1,7 +1,3 @@
-On .bashrc after the PATH export, add:
-
-eval "$(zoxide init bash --cmd s)"
-
 Actions                           | Command
 ----------------------------------|----------------------------------
 Install zoxide                    | pacman -S zoxide
@@ -13,3 +9,8 @@ Database location (Linux)         | ~/.local/share/zoxide/db.zoxide
 
 # Directories to add
 zoxide add ~/plan ~/books ~/dotfiles ~/projects ~/audio
+
+# To use `s` as the shortcut command(instead of `z`)
+On .bashrc after the PATH export, add:
+
+eval "$(zoxide init bash --cmd s)"
