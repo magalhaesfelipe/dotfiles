@@ -46,10 +46,14 @@ map("v", "<A-k>", ":m '<-2<CR>gv=gv", { silent = true })
 map("v", "<A-j>", ":m '>+1<CR>gv=gv", { silent = true })
 
 -- Toggle terminal
-map({ "n", "t" }, [[<C-\>]], "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
--- map({"n", "t"}, "tt", "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
+map({"n", "t"}, "00", "<cmd>1ToggleTerm<CR>", { desc = "Toggle terminal", silent = true })
+map({"n", "t"}, "99", "<cmd>2ToggleTerm<CR>", { desc = "Toggle terminal", silent = true })
+-- map({ "n", "t" }, [[<C-\>]], "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
+-- map({"n", "t"}, "<space>tt", "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true})
+-- map({"n", "t"}, "00", "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
+-- map("t", "<Esc>", "<cmd>ToggleTerm<CR>", { desc = "Toggle terminal", silent = true })
 
--- Toggle the floating box with diagnostic, showing errors, warnings etc. 0_0 pretty useful
+-- Toggle the floating box with diagnostic, showing errors, warnings etc. _0 pretty useful
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end)
 map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end)
