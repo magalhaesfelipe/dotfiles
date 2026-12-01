@@ -42,29 +42,30 @@ map("n", "<A-k>", ":m .-2<CR>==", { silent = true })
 map("n", "<A-j>", ":m .+1<CR>==", { silent = true })
 
 -- Move selected block up/down in Visual mode
-vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { silent = true })
-vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { silent = true })
+map("v", "<A-k>", ":m '<-2<CR>gv=gv", { silent = true })
+map("v", "<A-j>", ":m '>+1<CR>gv=gv", { silent = true })
 
 -- Toggle terminal
-vim.keymap.set({ "n", "t" }, [[<C-\>]], "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
+map({ "n", "t" }, [[<C-\>]], "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
+-- map({"n", "t"}, "tt", "<cmd>ToggleTerm<CR>", { desc = "TOGGLE TERMINAL", silent = true })
 
 -- Toggle the floating box with diagnostic, showing errors, warnings etc. 0_0 pretty useful
-vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
-vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end)
-vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end)
+map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
+map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end)
+map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end)
 
 -- Oil vim - File explorer
-vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+map("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- Git signs previews
-vim.keymap.set("n", "<leader>hp", "<cmd>Gitsigns preview_hunk<cr>", { desc = "Preview hunk" })
-vim.keymap.set("n", "<leader>hi", "<cmd>Gitsigns preview_hunk_inline<cr>", { desc = "Preview hunk inline" })
-vim.keymap.set("n", "<leader>td", "<cmd>Gitsigns toggle_deleted<cr>", { desc = "Toggle deleted lines" })
-vim.keymap.set("n", "<leader>hd", "<cmd>Gitsigns diffthis<cr>", { desc = "Diff this" })
+map("n", "<leader>hp", "<cmd>Gitsigns preview_hunk<cr>", { desc = "Preview hunk" })
+map("n", "<leader>hi", "<cmd>Gitsigns preview_hunk_inline<cr>", { desc = "Preview hunk inline" })
+map("n", "<leader>td", "<cmd>Gitsigns toggle_deleted<cr>", { desc = "Toggle deleted lines" })
+map("n", "<leader>hd", "<cmd>Gitsigns diffthis<cr>", { desc = "Diff this" })
 
 -- Git signs undo
-vim.keymap.set("n", "<leader>hr", "<cmd>Gitsigns reset_hunk<cr>", { desc = "Reset hunk" })
-vim.keymap.set("v", "<leader>hr", ":Gitsigns reset_hunk<cr>", { desc = "Reset selected lines" })
+map("n", "<leader>hr", "<cmd>Gitsigns reset_hunk<cr>", { desc = "Reset hunk" })
+map("v", "<leader>hr", ":Gitsigns reset_hunk<cr>", { desc = "Reset selected lines" })
 
 -- Global string search (content), not file names
 map("n", "<leader>fg", function() require("fff").live_grep() end, { desc = "LIVE GREP" })
