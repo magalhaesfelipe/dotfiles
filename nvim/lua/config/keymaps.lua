@@ -61,6 +61,9 @@ map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end)
 -- Oil vim - File explorer
 map("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
+-- Nvim-tree - File explorer
+map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "TOGGLE FILE TREE" })
+
 -- Git signs previews
 map("n", "<leader>hp", "<cmd>Gitsigns preview_hunk<cr>", { desc = "Preview hunk" })
 map("n", "<leader>hi", "<cmd>Gitsigns preview_hunk_inline<cr>", { desc = "Preview hunk inline" })
