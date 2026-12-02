@@ -33,3 +33,7 @@ o.synmaxcol = 300 -- Prevents syntax scan freeze on long lines (common in TSX)
 
 o.showcmd = true
 o.showcmdloc = "last"
+
+-- Disable swapfile but keep undofile
+o.swapfile = false
+o.undofile = true
