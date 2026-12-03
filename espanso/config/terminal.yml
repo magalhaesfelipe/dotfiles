@@ -1,0 +1,6 @@
+# Terminals (nvim inside them): Ctrl+V is not paste, and the clipboard
+# gets restored before the paste lands -> old clipboard content is pasted.
+filter_class: "(?i)ghostty|kitty|wezterm"
+paste_shortcut: "CTRL+SHIFT+V"
+restore_clipboard_delay: 1000
+paste_shortcut_event_delay: 50
