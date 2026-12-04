@@ -17,7 +17,7 @@ theme = toge-light
 # Solid non-blinking block cursor
 cursor-style = block
 cursor-style-blink = false
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,no-title
 
 # Keybinds
 keybind = ctrl+backspace=text:\x17
