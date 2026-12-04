@@ -1,15 +1,15 @@
-gr  -> (n) go to implementation
+gr == (n) go to implementation
 
-C-w d -> (n) see diagnostic on floating window(errors, warnings, suggestions, etc) 
+C-w d == (n) see diagnostic on floating window(errors, warnings, suggestions, etc) 
 
-:vs  -> vertical split😎
+:vs  == vertical split😎
 
-:vertical resize <number_of_columns> -> resize one vertical split
+:vertical resize <number_of_columns> == resize one vertical split
 
-H -> (shift + h) navigate left tabs/buffers 
+H == (shift + h) navigate left tabs/buffers 
 
-L -> (shift + l) navigate right tabs/buffers
+L == (shift + l) navigate right tabs/buffers
 
-van -> select block
-  an -> select one level up
-  in -> select one level in
+van == select block
+  an == select one level up
+  in == select one level in
